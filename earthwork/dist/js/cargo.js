@@ -22,15 +22,15 @@ export const FORKLIFT_START = { x: 17, z: -14.5, yaw: Math.PI };
 const palletOffset = 2.03;
 const loads = [
   {
-    label: 'Water drums', kind: 'water', yaw: FORKLIFT_START.yaw,
+    label: 'Watervaten', kind: 'water', yaw: FORKLIFT_START.yaw,
     x: FORKLIFT_START.x - palletOffset * Math.sin(FORKLIFT_START.yaw),
     z: FORKLIFT_START.z - palletOffset * Math.cos(FORKLIFT_START.yaw),
   },
-  { label: 'Form oil drums', kind: 'oil', x: 9.6, z: -2.96, yaw: -Math.PI / 2 },
-  { label: 'Bagged cement', kind: 'cement', x: 13.25, z: -9.75, yaw: -Math.PI / 2 },
-  { label: 'Empty pallets', layers: 4, x: -11, z: -17.4, yaw: 0 },
-  { label: 'Empty pallets', layers: 2, x: -12.8, z: -18, yaw: 0 },
-  { label: 'Empty pallets', layers: 3, x: 11.3, z: 2.4, yaw: 0 },
+  { label: 'Bekistingsolievaten', kind: 'oil', x: 9.6, z: -2.96, yaw: -Math.PI / 2 },
+  { label: 'Zakken cement', kind: 'cement', x: 13.25, z: -9.75, yaw: -Math.PI / 2 },
+  { label: 'Lege pallets', layers: 4, x: -11, z: -17.4, yaw: 0 },
+  { label: 'Lege pallets', layers: 2, x: -12.8, z: -18, yaw: 0 },
+  { label: 'Lege pallets', layers: 3, x: 11.3, z: 2.4, yaw: 0 },
 ];
 const timberTexture = makeCanvasTexture(256, 64, (c, w, h) => {
   const rand = seeded(560);
@@ -49,8 +49,8 @@ const timberDark = material('#8a6c48', 0.91),
   paper = material('#ccb791', 0.94),
   paperDark = material('#b7a17b', 0.94);
 const drumLabels = {
-  water: wording('WATER', { sub: 'NORTH YARD', fg: '#e6e4cc', bg: '#31596a' }),
-  oil: wording('FORM OIL', { sub: 'NORTH YARD', fg: '#f0dac1', bg: '#884826' }),
+  water: wording('WATER', { sub: 'HABO GWW', fg: '#e6e4cc', bg: '#31596a' }),
+  oil: wording('BEKISTINGSOLIE', { sub: 'HABO GWW', fg: '#f0dac1', bg: '#884826' }),
 };
 const cementLabel = wording('CEMENT', { fg: '#3f5148', bg: '#c9bb99' });
 function palletBase(p, y) {
@@ -192,6 +192,6 @@ export function markDeliveryBay(parent, terrain) {
     0.045,
     1.6,
     0.44,
-    wording('PALLET BAY', { fg: '#f6d477', sub: 'NORTH YARD' })
+    wording('PALLETVAK', { fg: '#f6d477', sub: 'HABO GWW' })
   );
 }

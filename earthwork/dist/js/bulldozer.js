@@ -19,7 +19,7 @@ import {
 } from './model.js';
 
 const BLADE_WIDTH = 3.92;
-const badge = wording('D6', { fg: '#ffca45', bg: '#292e29' });
+const badge = wording('HABO', { fg: '#ffffff', bg: '#004e59' });
 
 // Extrude a side elevation across the machine, with positive profile X facing forward.
 function sidePlate(parent, x, y, z, outline, width, material, bevel = 0.02) {

@@ -40,9 +40,9 @@ const warning = makeCanvasTexture(384, 160, (c, w, h) => {
   c.fillRect(0, 0, w, h);
   c.fillStyle = '#181c18';
   c.fillRect(3, 3, w - 6, 42);
-  c.fillStyle = '#ecc343';
+  c.fillStyle = '#f7323f';
   c.font = 'bold 33px Arial';
-  c.fillText('⚠  WARNING', 11, 36);
+  c.fillText('⚠  LET OP', 11, 36);
   c.fillStyle = '#232720';
   for (let i = 0; i < 6; i++) {
     c.fillRect(15, 57 + i * 13, 158 - (i % 3) * 12, 4);
@@ -59,20 +59,20 @@ function paintedPlate(p, outline, width, seed) {
   const tex = makeCanvasTexture(1024, 384, (c, w, h) => {
     const r = seeded(seed),
       grad = c.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, '#e6ae32');
-    grad.addColorStop(0.4, '#e1a022');
-    grad.addColorStop(0.79, '#d69a20');
-    grad.addColorStop(1, '#bf841e');
+    grad.addColorStop(0, '#2a9ba5');
+    grad.addColorStop(0.4, '#17909a');
+    grad.addColorStop(0.79, '#13848e');
+    grad.addColorStop(1, '#0e6f78');
     c.fillStyle = grad;
     c.fillRect(0, 0, w, h);
     for (let i = 0; i < 7800; i++) {
-      c.fillStyle = r() > 0.45 ? 'rgba(91,64,33,.075)' : 'rgba(255,232,163,.10)';
+      c.fillStyle = r() > 0.45 ? 'rgba(10,45,50,.075)' : 'rgba(200,245,248,.10)';
       c.fillRect(r() * w, r() * h, r() * 2.8 + 1, r() * 2.2 + 0.5);
     }
     for (let i = 0; i < 94; i++) {
       const x = r() * w,
         y = r() * h;
-      c.strokeStyle = r() > 0.4 ? 'rgba(80,65,42,.19)' : 'rgba(255,232,181,.28)';
+      c.strokeStyle = r() > 0.4 ? 'rgba(10,50,55,.19)' : 'rgba(205,240,242,.28)';
       c.lineWidth = 0.4 + r() * 1.6;
       c.beginPath();
       c.moveTo(x, y);
@@ -87,7 +87,7 @@ function paintedPlate(p, outline, width, seed) {
     });
     c.closePath();
     c.lineWidth = 3;
-    c.strokeStyle = '#f0bd4a';
+    c.strokeStyle = '#3fb0b9';
     c.stroke();
   });
   const side = material('white', 0.51, 0.28, { map: tex });
@@ -195,7 +195,7 @@ function boomModel(root) {
     -0.282,
     1.44,
     0.26,
-    wording('EARTHWORK', { fg: '#232925', italics: true }),
+    wording('HABO GWW', { fg: '#ffffff', italics: true }),
     Math.PI
   ).rotation.z = 0.24;
   placard(p, 1.64, 0.65, -0.283, 0.38, 0.17, warning, Math.PI);
@@ -283,7 +283,7 @@ function stickModel(root) {
     -0.226,
     0.72,
     0.19,
-    wording('EW 220', { fg: '#252b27', italics: true }),
+    wording('HABO 220', { fg: '#ffffff', italics: true }),
     Math.PI
   );
   placard(p, 2.27, -0.04, -0.226, 0.33, 0.15, warning, Math.PI);
@@ -453,7 +453,7 @@ function upperBody(chassis, turret) {
   for (let i = 0; i < 10; i++)
     box(engine, 0.9, 2.026, 0.16 + i * 0.093, 0.91, 0.018, 0.029, mats.black);
   cyl(engine, 1.2, 2.21, 1.13, 0.065, 0.075, 0.43, mats.dark);
-  placard(engine, 0.37, 1.62, 1.867, 1.36, 0.25, wording('EARTHWORK', { fg: '#302b21' }));
+  placard(engine, 0.37, 1.62, 1.867, 1.36, 0.25, wording('HABO GWW', { fg: '#ffffff' }));
   batch(engine);
 }
 export class Excavator extends Crawler {

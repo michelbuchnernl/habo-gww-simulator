@@ -1,61 +1,55 @@
-# Earthwork
+# HABO GWW Bouwplaats-simulator
 
-Earthwork is a first-person construction simulator set in North Yard. Dig a trench with the excavator, haul soil in the dump truck, push a ridge with the bulldozer, or stock the pallet bay with the forklift and tower crane.
+Een bouwplaats-simulator voor kinderen in de huisstijl van HABO GWW (grond-, weg- en waterbouw). Je zit zelf in de cabine: graaf een sleuf met de graafmachine, rij grond weg met de kiepwagen, duw een wal op met de bulldozer of zet pallets in het vak met de heftruck en de torenkraan. Op de werf staat ook de bouwkeet van HABO GWW.
 
-**[Play Earthwork in your browser](https://gregwhitaker.github.io/earthwork/)**
+Dit spel is gebaseerd op [Earthwork](https://github.com/gregwhitaker/earthwork) van Greg Whitaker (Apache 2.0). Zie [NOTICE](NOTICE) voor wat er is aangepast.
 
-![The excavator drops soil into the orange dump truck beside a fresh cut in North Yard.](docs/screenshots/north-yard.webp)
+## Je eerste vracht
 
-## Your first haul
+1. Je begint in de graafmachine, in de stand **Graven**. Klik op een stukje grond binnen bereik en druk op **spatie** om te scheppen. Een volle bak is 0,5 m³.
+2. Klik op de laadbak van de kiepwagen of kies **Richt op de laadbak**. Staat de bak boven de laadbak, druk dan op **spatie** om hem te legen. Met **Terug naar het graafvak** schep je de volgende. Vier volle bakken halen de 2,0 m³.
+3. Druk op **V** om in de kiepwagen te stappen. Rij naar open grond en stop. Druk op **spatie** om de grond te kiepen, en nog een keer om de bak te laten zakken voordat je wegrijdt.
 
-1. Start in the excavator's **Dig** mode. Click a patch of ground within reach and press **Space** to scoop. A full bucket holds 0.5 m³.
-2. Click the truck bed or select **Aim at truck bed**. Once the bucket is over the bed, press **Space** to empty it. Use **Return to dig area** for the next scoop. Four full buckets meet the 2.0 m³ target.
-3. Press **V** to take the wheel of the dump truck. Drive to open ground and stop. Press **Space** to tip the soil into a spoil pile, then press it again to lower the bed before driving away.
+Machines laten sporen achter in het zand. Graaf je ze weg of stort je er grond over, dan verdwijnen ze.
 
-Driving leaves marks in the dirt. The dump truck stamps wide chevrons, the forklift leaves narrow ribbed tracks, and the excavator and bulldozer press in their steel treads. Digging or covering them with fresh soil clears the marks.
+## Grond duwen met de bulldozer
 
-## Push dirt with the bulldozer
+Kies **Bulldozer** in de balk bovenaan. Hij staat voor een zandhoop met het blad omlaag. Houd **W** ingedrukt en duw de grond op een wal. Met **spatie** gaat het blad omhoog, of rij achteruit met **S**.
 
-Choose **Bulldozer** in the toolbar. It starts facing a dirt pile with its blade down. Hold **W** to cut a path and push a ridge ahead of the blade. Press **Space** to raise the blade for travel, or back away with **S** to leave the ridge in place.
+## Het palletvak vullen
 
-## Stock the pallet bay
+De heftruck begint met zijn vorken onder de watervaten. Druk op **spatie** om de pallet op te tillen, rij naar het gestreepte vak, stop en druk weer op **spatie** om hem neer te zetten. Met **Q / E** zet je de vorken net zo ver uit elkaar als de openingen.
 
-The forklift starts with its forks under the water drums. Press **Space** to lift the pallet, drive it into the striped bay, then stop and press **Space** to set it down. For the form oil and bagged cement, approach from any side with the forks low. Use **Q / E** to match the spacing of the two openings and drive straight in.
+Kies **Torenkraan** voor de hoge cabine. De haak hangt boven de zakken cement. Druk op **spatie** om vast te haken en **↑** om op te tillen. Draai en verplaats de loopkat tot de pallet boven het gestreepte vak hangt, laat hem zakken met **↓** en haak los met **spatie**.
 
-Choose **Tower crane** to take the high cab. On a fresh site the hook starts over the bagged cement. Press **Space** to hook the pallet and **↑** to lift it clear. Swing the jib and move the trolley until the ground marker is inside the striped bay, then lower the pallet with **↓** and press **Space** to unhook it.
+## Bediening
 
-## Controls
+Kies een machine in de balk bovenaan of druk op **V**. In de graafmachine kies je **Graven** of **Rijden**, of druk je op **T**. Alle knoppen werken ook met aanraken.
 
-Choose a cab in the toolbar or press **V** to cycle through them. In the excavator, select **Dig** or **Drive**, or press **T** to switch. The on-screen controls also work with touch.
-
-| Key | Excavator · Dig | Excavator · Drive | Dump truck | Forklift | Tower crane | Bulldozer |
+| Toets | Graafmachine · Graven | Graafmachine · Rijden | Kiepwagen | Heftruck | Torenkraan | Bulldozer |
 | --- | --- | --- | --- | --- | --- | --- |
-| **W / S** | Raise / lower boom | Forward / reverse | Forward / reverse | Forward / reverse | Move trolley out / in | Forward / reverse |
-| **A / D** | Swing cab | Turn tracks, even in place | Steer | Steer | Slew jib left / right | Turn tracks, even in place |
-| **Q / E** | Curl / open bucket | Swing cab independently | — | Narrow / spread forks | — | — |
-| **↑ / ↓** | Extend / retract stick | — | — | Raise / lower forks | Raise / lower hook | — |
-| **Space** | Scoop / empty bucket | Enter Dig and use bucket | Tip / lower bed when stopped | Pick up / set down when stopped | Hook / unhook pallet | Raise / lower blade |
+| **W / S** | Giek omhoog / omlaag | Vooruit / achteruit | Vooruit / achteruit | Vooruit / achteruit | Loopkat naar buiten / binnen | Vooruit / achteruit |
+| **A / D** | Cabine draaien | Rupsen draaien | Sturen | Sturen | Giek links / rechts draaien | Rupsen draaien |
+| **Q / E** | Bak inkantelen / openen | Cabine apart draaien | — | Vorken smaller / breder | — | — |
+| **↑ / ↓** | Steel uitschuiven / intrekken | — | — | Vorken omhoog / omlaag | Haak omhoog / omlaag | — |
+| **Spatie** | Grond scheppen / storten | Naar Graven en bak gebruiken | Kiepen / bak omlaag (stilstaand) | Oppakken / neerzetten (stilstaand) | Vasthaken / loshaken | Blad omhoog / omlaag |
 
-Drag to look around. **C** centers the view and, in excavator Drive mode, aligns the cab with the tracks. **H** opens the operator guide, **P** pauses, and **M** toggles sound. **F** or the toolbar's fullscreen button toggles fullscreen. **Esc** exits it.
+Sleep om rond te kijken. **C** zet het beeld recht. **H** opent de machinistengids, **P** pauzeert en **M** zet het geluid aan of uit. **F** of de knop in de balk geeft volledig scherm, **Esc** gaat terug.
 
-## Save your site
+## Opslaan
 
-Press **P** or tap **Pause**, then choose **Save site** for a manual checkpoint. It includes the terrain, tread marks, vehicles, cargo, and objective progress.
+Druk op **P** of tik op **Pauze** en kies **Bouwplaats opslaan**. Automatisch opslaan (elke minuut) staat standaard aan en kun je in het pauzemenu uitzetten. Open het spel later in dezelfde browser en kies **Verder** om door te gaan.
 
-**Autosave every minute** is on by default and keeps a separate checkpoint. The first autosave runs after one minute of play. Each additional minute saves any changes. Pausing or switching tabs pauses the timer. You can turn autosave off in the pause menu, and the browser remembers your choice.
+## Lokaal starten
 
-Reopen the game at the same address in the same browser profile and choose **Resume** to continue from the newest checkpoint. During play, **Load site** restores your manual save, or the autosave if it is your only checkpoint.
-
-## Run locally
-
-With Node.js installed, run this command from the repository root.
+Met Node.js geïnstalleerd, vanuit de map van de repository:
 
 ```sh
 npm start
 ```
 
-Open [localhost:5173](http://localhost:5173).
+Open daarna [localhost:5173](http://localhost:5173).
 
-## License
+## Licentie
 
-Earthwork's original code is licensed under the [Apache License 2.0](LICENSE). For bundled libraries, fonts, and images, see the [third-party credits and licenses](earthwork/dist/assets/credits.txt).
+De code valt onder de [Apache License 2.0](LICENSE); het origineel is Earthwork van Greg Whitaker. Zie [NOTICE](NOTICE) voor de aanpassingen en [de bronvermeldingen](earthwork/dist/assets/credits.txt) voor de meegeleverde bibliotheken, lettertypen en afbeeldingen.

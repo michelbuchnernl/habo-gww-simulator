@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#171b1a" />
-    <title>Earthwork · Excavator Simulator</title>
+    <title>HABO GWW · Bouwplaats-simulator</title>
     <meta
       name="description"
-      content="Work a small construction site from the cab. Dig earth, load the dump truck, and haul your first load."
+      content="Werk vanuit de cabine op een bouwplaats van HABO GWW. Graaf grond af, laad de kiepwagen en rij je eerste vracht weg."
     />
     <link rel="icon" href="./assets/earthwork.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./style.css" />
@@ -94,86 +94,86 @@
     </svg>
     <header class="topbar">
       <div class="brand">
-        <img src="./assets/earthwork.svg" alt="" width="40" height="40" />
+        <img src="./assets/habo-gww-logo.png" alt="HABO GWW" height="40" />
         <div>
-          <h1>EARTHWORK</h1>
-          <span>EXCAVATOR SIMULATOR</span>
+          <h1>Bouwplaats</h1>
+          <span>SIMULATOR</span>
         </div>
       </div>
-      <nav class="vehicle-select" aria-label="Vehicle">
-        <button id="choose-excavator" aria-pressed="true" title="Operate the excavator (V)">
-          <svg class="icon"><use href="#i-excavator" /></svg><span>Excavator</span></button
-        ><button id="choose-truck" aria-pressed="false" title="Drive the dump truck (V)">
-          <svg class="icon"><use href="#i-truck" /></svg><span>Dump truck</span>
+      <nav class="vehicle-select" aria-label="Machine">
+        <button id="choose-excavator" aria-pressed="true" title="Bedien de graafmachine (V)">
+          <svg class="icon"><use href="#i-excavator" /></svg><span>Graafmachine</span></button
+        ><button id="choose-truck" aria-pressed="false" title="Rij met de kiepwagen (V)">
+          <svg class="icon"><use href="#i-truck" /></svg><span>Kiepwagen</span>
         </button>
-        <button id="choose-forklift" aria-pressed="false" title="Operate the forklift (V)">
-          <svg class="icon"><use href="#i-forklift" /></svg><span>Forklift</span>
+        <button id="choose-forklift" aria-pressed="false" title="Bedien de heftruck (V)">
+          <svg class="icon"><use href="#i-forklift" /></svg><span>Heftruck</span>
         </button>
-        <button id="choose-crane" aria-pressed="false" title="Operate the tower crane (V)">
-          <svg class="icon" aria-hidden="true"><use href="#i-crane" /></svg><span>Tower crane</span>
+        <button id="choose-crane" aria-pressed="false" title="Bedien de torenkraan (V)">
+          <svg class="icon" aria-hidden="true"><use href="#i-crane" /></svg><span>Torenkraan</span>
         </button>
-        <button id="choose-bulldozer" aria-pressed="false" title="Operate the bulldozer (V)">
+        <button id="choose-bulldozer" aria-pressed="false" title="Bedien de bulldozer (V)">
           <svg class="icon" aria-hidden="true"><use href="#i-bulldozer" /></svg><span>Bulldozer</span>
         </button>
       </nav>
       <div class="top-tools">
         <span class="site-name"
-          ><svg class="icon"><use href="#i-pin" /></svg> North Yard</span
+          ><svg class="icon"><use href="#i-pin" /></svg> HABO-werf</span
         ><span class="tool-rule"></span
         ><button
           id="fullscreen"
           class="icon-button"
           type="button"
-          aria-label="Enter fullscreen"
+          aria-label="Volledig scherm"
           aria-pressed="false"
           aria-keyshortcuts="F"
-          title="Enter fullscreen (F)"
+          title="Volledig scherm (F)"
         >
           <svg class="icon" aria-hidden="true"><use href="#i-fullscreen" /></svg></button
         ><button
           id="sound"
           class="icon-button"
-          aria-label="Mute sound"
+          aria-label="Geluid uit"
           aria-pressed="true"
-          title="Mute sound (M)"
+          title="Geluid uit (M)"
         >
           <svg class="icon"><use href="#i-sound" /></svg></button
         ><button
           id="pause"
           class="icon-button"
-          aria-label="Pause simulation"
+          aria-label="Simulatie pauzeren"
           aria-haspopup="dialog"
-          title="Pause menu (P) · Save or load site"
+          title="Pauzemenu (P) · Bouwplaats opslaan of laden"
         >
           <svg class="icon"><use href="#i-pause" /></svg></button
         ><button
           id="help"
           class="icon-button"
-          aria-label="Operator guide"
-          title="Operator guide (H)"
+          aria-label="Machinistengids"
+          title="Machinistengids (H)"
         >
           <svg class="icon"><use href="#i-help" /></svg>
         </button>
       </div>
     </header>
-    <main id="viewport" aria-label="North Yard construction simulator">
+    <main id="viewport" aria-label="Bouwplaats-simulator HABO GWW">
       <canvas
         id="scene"
-        aria-label="First-person construction site. Click ground or the truck bed to aim, or drag to look around."
+        aria-label="Bouwplaats vanuit de cabine. Klik op de grond of de laadbak om te richten, of sleep om rond te kijken."
         tabindex="0"
       ></canvas>
       <div class="lens-shade" aria-hidden="true"></div>
       <section class="objective hud-panel" aria-labelledby="task-title">
         <div class="eyebrow">
-          <svg class="icon"><use href="#i-flag" /></svg><span>SITE OBJECTIVE</span>
+          <svg class="icon"><use href="#i-flag" /></svg><span>OPDRACHT</span>
         </div>
-        <h2 id="task-title">First haul</h2>
-        <p id="task-description">Load 2.0 m³ of earth into the dump truck.</p>
+        <h2 id="task-title">Eerste vracht</h2>
+        <p id="task-description">Laad 2,0 m³ grond in de kiepwagen.</p>
         <div class="progress-row">
           <div
             class="progress-track"
             role="progressbar"
-            aria-label="Objective progress"
+            aria-label="Voortgang opdracht"
             aria-valuemin="0"
             aria-valuemax="100"
             aria-valuenow="0"
@@ -183,68 +183,68 @@
           <strong id="task-percent">0%</strong>
         </div>
         <button id="aim-assist" class="aim-assist" hidden>
-          <svg class="icon"><use href="#i-target" /></svg><span>Aim at truck bed</span>
+          <svg class="icon"><use href="#i-target" /></svg><span>Richt op de laadbak</span>
         </button>
         <div
           id="excavator-modes"
           class="excavator-modes"
           role="group"
-          aria-label="Excavator controls"
+          aria-label="Bediening graafmachine"
         >
-          <button id="dig-mode" type="button" aria-pressed="true" title="Operate the arm (T)">
-            Dig
+          <button id="dig-mode" type="button" aria-pressed="true" title="Bedien de arm (T)">
+            Graven
           </button>
-          <button id="drive-mode" type="button" aria-pressed="false" title="Drive the tracks (T)">
-            Drive
+          <button id="drive-mode" type="button" aria-pressed="false" title="Rij op de rupsen (T)">
+            Rijden
           </button>
         </div>
       </section>
-      <div class="compass" aria-label="Compass">
+      <div class="compass" aria-label="Kompas">
         <div id="bearings"></div>
         <span class="compass-index"></span>
       </div>
       <div id="hint" class="look-hint">
         <svg class="icon"><use href="#i-mouse" /></svg
-        ><span>Drag to look <b>·</b> Click to aim</span>
+        ><span>Sleep om te kijken <b>·</b> Klik om te richten</span>
       </div>
-      <section class="instruments hud-panel" aria-label="Vehicle instruments">
+      <section class="instruments hud-panel" aria-label="Instrumenten">
         <div>
           <span class="readout-label"
             ><svg class="icon" id="load-icon"><use href="#i-bucket" /></svg
-            ><span id="load-label">Bucket load</span></span
+            ><span id="load-label">Baklading</span></span
           ><strong id="load-value">0<span>%</span></strong>
           <div class="load-ticks" id="load-ticks" aria-hidden="true"></div>
-          <small id="fork-spacing" title="Distance between the centers of the forks" hidden></small>
+          <small id="fork-spacing" title="Afstand tussen het midden van de vorken" hidden></small>
         </div>
         <div>
           <span class="readout-label"
             ><svg class="icon" id="secondary-icon"><use href="#i-depth" /></svg
-            ><span id="secondary-label">Dig depth</span></span
-          ><strong id="secondary-value">0.0<span>m</span></strong
-          ><small id="secondary-note">BELOW GRADE</small>
+            ><span id="secondary-label">Graafdiepte</span></span
+          ><strong id="secondary-value">0,0<span>m</span></strong
+          ><small id="secondary-note">ONDER MAAIVELD</small>
         </div>
       </section>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
       <div id="loading" class="loading">
         <div class="loader-mark"></div>
-        <span>Starting North Yard…</span>
+        <span>De HABO-werf wordt geladen…</span>
       </div>
     </main>
     <footer class="control-deck">
       <div class="deck-head">
         <svg class="icon"><use href="#i-controls" /></svg>
-        <div><span>OPERATOR</span><strong>Controls</strong></div>
+        <div><span>MACHINIST</span><strong>Bediening</strong></div>
       </div>
       <div id="control-groups" class="control-groups"></div>
-      <button id="action" class="action" title="Operate bucket (Space)">
+      <button id="action" class="action" title="Bedien de bak (spatie)">
         <svg class="icon" id="action-icon"><use href="#i-bucket" /></svg
-        ><span id="action-label">Scoop soil</span><kbd>SPACE</kbd>
+        ><span id="action-label">Grond scheppen</span><kbd>SPATIE</kbd>
       </button>
     </footer>
     <dialog id="dialog" aria-labelledby="dialog-heading">
       <div class="dialog-head">
-        <span class="eyebrow" id="dialog-tag">OPERATOR GUIDE</span
-        ><button id="close-dialog" class="icon-button" aria-label="Close dialog">
+        <span class="eyebrow" id="dialog-tag">MACHINISTENGIDS</span
+        ><button id="close-dialog" class="icon-button" aria-label="Venster sluiten">
           <svg class="icon"><use href="#i-cross" /></svg>
         </button>
       </div>
@@ -252,8 +252,8 @@
       <div id="dialog-body"></div>
       <label id="autosave-setting" hidden>
         <span>
-          <strong id="autosave-label">Autosave every minute</strong>
-          <small id="autosave-detail" role="status">Keeps a separate checkpoint while you play.</small>
+          <strong id="autosave-label">Elke minuut automatisch opslaan</strong>
+          <small id="autosave-detail" role="status">Bewaart tijdens het spelen een apart controlepunt.</small>
         </span>
         <input
           id="autosave"

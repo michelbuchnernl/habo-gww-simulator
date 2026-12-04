@@ -14,6 +14,7 @@ import {
 import { Terrain } from './terrain.js';
 import { makeYard } from './yard.js';
 import { makeAirfield } from './airfield.js';
+import { makeBouwkeet, BOUWKEET } from './bouwkeet.js';
 import { Excavator, BUCKET_CAPACITY } from './excavator.js';
 import { Truck, TRUCK_CAPACITY } from './truck.js';
 import { v, clamp, rad, group, material, mesh } from './model.js';
@@ -29,6 +30,7 @@ const obstructions = [
   [12.6, -16.3, 3.16, 0.8, 0.88],
   [-19, 7.8, 0.65, 3.46, 0.88],
   [10, 14, 1.58, 0.84, 0.88],
+  [BOUWKEET.x, BOUWKEET.z, BOUWKEET.halfWidth, BOUWKEET.halfLength, BOUWKEET.top],
 ].map(([x, z, w, d, top]) => ({ ...fixedFootprint(x, z, w, d), top }));
 const fenceLines = [
   fixedFootprint(0, -23.7, 24.3, 0.045), fixedFootprint(0, 24.3, 24.3, 0.045),
@@ -156,6 +158,7 @@ export class Simulation {
       this.scene.add(makeAirfield(panorama, this.scene.environmentRotation.y, this.terrain.half));
     });
     this.yard = makeYard(this.scene, this.terrain);
+    this.bouwkeet = makeBouwkeet(this.scene, this.terrain);
     this.excavator = new Excavator(this.scene);
     this.bulldozer = new Bulldozer(this.scene);
     this.truck = new Truck(this.scene);
@@ -330,8 +333,8 @@ export class Simulation {
       } else if (s.effect === 'reportScoop') {
         this.on.notice(
           this.excavator.load > 0.001
-            ? 'Soil scooped · Aim at the truck or a spoil pile.'
-            : 'Try another patch of ground.'
+            ? 'Grond geschept · Richt op de kiepwagen of een gronddepot.'
+            : 'Probeer een ander stukje grond.'
         );
       } else if (s.effect === 'transfer') this.transfer(this.excavator.point());
       this.nextMotionStep();
@@ -344,13 +347,13 @@ export class Simulation {
     if (!t || t.reach < 2.0 || t.reach > (isTruck ? 7.74 : 7.62)) {
       this.on.notice(
         isTruck
-          ? 'Park the truck closer to the excavator.'
-          : 'That spot is outside the boom’s reach.'
+          ? 'Zet de kiepwagen dichter bij de graafmachine.'
+          : 'Die plek is te ver weg voor de giek.'
       );
       return false;
     }
     if (isTruck && (this.truck.tip > 0.08 || this.truck.tipping)) {
-      this.on.notice('Lower the truck bed before loading.');
+      this.on.notice('Zet de laadbak omlaag voordat je laadt.');
       return false;
     }
     this.setTravelMode(false);
@@ -407,17 +410,17 @@ export class Simulation {
     if (this.truck.overBody(p.x, p.z)) {
       this.aimedTruck = true;
       this.on.changed();
-      this.on.notice('Aim at the ground to scoop soil.');
+      this.on.notice('Richt op de grond om grond te scheppen.');
       return;
     }
     if (!this.canWorkGround(p.x, p.z)) {
-      this.on.notice('Aim at open ground to dig.');
+      this.on.notice('Richt op open grond om te graven.');
       return;
     }
     const ground = this.terrain.height(p.x, p.z);
     const surface = ground - e.chassis.position.y;
     if (ground <= -2.58) {
-      this.on.notice('Dig alongside the hole to widen it.');
+      this.on.notice('Graaf naast het gat om het breder te maken.');
       return;
     }
     this.startMotion('scoop', [
@@ -442,19 +445,19 @@ export class Simulation {
       truck = this.truck;
     const bed = truck.insideBed(p.x, p.z, 0.035);
     if (!bed && !this.canWorkGround(p.x, p.z)) {
-      this.on.notice('Move the bucket over open ground or the truck bed.');
+      this.on.notice('Beweeg de bak boven open grond of boven de laadbak.');
       return;
     }
     if (truck.overBody(p.x, p.z) && !bed) {
-      this.on.notice('Position the bucket over the open truck bed.');
+      this.on.notice('Zet de bak boven de open laadbak.');
       return;
     }
     if (bed && (truck.tip > 0.08 || truck.tipping)) {
-      this.on.notice('Lower the truck bed before loading.');
+      this.on.notice('Zet de laadbak omlaag voordat je laadt.');
       return;
     }
     if (bed && truck.fill >= TRUCK_CAPACITY - 0.001) {
-      this.on.notice('The truck is full. Drive it to a dumping spot.');
+      this.on.notice('De kiepwagen is vol. Rij naar een plek om te storten.');
       return;
     }
     const releaseY = bed
@@ -478,12 +481,12 @@ export class Simulation {
       this.loaded += moved;
       this.aimedTruck = true;
       this.dirt.spawn(p, 30, t.root.position.y + 1.45 + (t.fill / TRUCK_CAPACITY) * 0.76);
-      this.on.notice('Truck bed loaded · ' + t.fill.toFixed(1) + ' m³ aboard.');
+      this.on.notice('Laadbak geladen · ' + t.fill.toFixed(1).replace('.', ',') + ' m³ aan boord.');
     } else if (!t.overBody(p.x, p.z) && this.canWorkGround(p.x, p.z)) {
       moved = this.terrain.move(p.x, p.z, e.load, e.workingYaw);
       this.dirt.spawn(p, 30, this.terrain.height(p.x, p.z));
       this.aimedTruck = false;
-      this.on.notice('Soil deposited on the ground.');
+      this.on.notice('Grond op de grond gestort.');
     }
     if (moved <= 0) return;
     e.load = Math.max(0, e.load - moved);
@@ -527,12 +530,12 @@ export class Simulation {
   toggleTip() {
     const t = this.truck;
     if (Math.abs(t.speed) > 0.32) {
-      this.on.notice('Bring the truck to a stop before tipping.');
+      this.on.notice('Zet de kiepwagen eerst stil voordat je kiept.');
       return;
     }
     t.tipping = !t.tipping;
     this.on.notice(
-      t.tipping ? (t.fill ? 'Tipping the load.' : 'Raising the empty bed.') : 'Lowering the bed.'
+      t.tipping ? (t.fill ? 'De lading wordt gekiept.' : 'De lege bak gaat omhoog.') : 'De bak gaat omlaag.'
     );
     this.on.sound('hydraulic');
     this.on.changed();
@@ -731,7 +734,7 @@ export class Simulation {
     if (t.fill < 0.0001) t.setLoad(0);
     this.hauled += moved;
     this.dirt.spawn(v(p.x, Math.max(ground + 0.1, t.root.position.y + 1.4), p.z), 14, ground);
-    if (!t.fill) this.on.notice('Truck unloaded · Lower the bed to drive.');
+    if (!t.fill) this.on.notice('Kiepwagen leeg · Zet de bak omlaag om te rijden.');
     this.on.changed();
   }
   updateMarkers() {

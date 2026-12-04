@@ -55,9 +55,9 @@ function container(root, x, z, angle, color, label) {
       1.263,
       3.0,
       0.73,
-      wording('NORTH YARD', { sub: 'CIVIL WORKS', fg: '#dad6bd' })
+      wording('HABO GWW', { sub: 'GROND-, WEG- EN WATERBOUW', fg: '#dad6bd' })
     );
-    placard(g, 2.43, 1.74, 1.26, 0.52, 0.21, wording('NY · 04', { fg: '#e4d8a3' }));
+    placard(g, 2.43, 1.74, 1.26, 0.52, 0.21, wording('HABO · 04', { fg: '#e4d8a3' }));
   }
   return g;
 }
@@ -232,7 +232,7 @@ export function makeYard(scene, terrain) {
   sign.rotation.y = -0.26;
   box(sign, 0, 0.36, 0, 0.07, 0.72, 0.065, lumber);
   box(sign, 0, 0.71, 0, 1.05, 0.31, 0.065, mats.black);
-  placard(sign, 0, 0.713, 0.039, 1, 0.245, wording('DIG AREA', { fg: '#edc35f' }));
+  placard(sign, 0, 0.713, 0.039, 1, 0.245, wording('GRAAFVAK', { fg: '#edc35f' }));
   batch(root);
   return root;
 }

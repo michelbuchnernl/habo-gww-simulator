@@ -38,7 +38,7 @@
   --bg: #181c1a;
   --cream: #f2f2ea;
   --dim: #a6aca7;
-  --gold: #f7bc3d;
+  --gold: #f7323f; /* HABO-rood uit het logo */
   --mono: 'IBM Plex Mono', monospace;
   --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   color-scheme: dark;
@@ -124,8 +124,11 @@ button {
   line-height: 1;
 }
 .brand img {
-  width: 39px;
+  width: auto;
   height: 39px;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 5px 8px;
 }
 .brand h1 {
   font: 800 1.82rem/0.89 var(--display);
@@ -167,8 +170,8 @@ button {
 }
 .vehicle-select button[aria-pressed='true'] {
   background: #34372e;
-  color: #f8c857;
-  border-color: #60543a;
+  color: #f83f4b;
+  border-color: #603437;
   box-shadow: 0 1px 3px #0004;
 }
 .top-tools {
@@ -208,7 +211,7 @@ button {
   color: #d0d5cf;
 }
 #fullscreen[aria-pressed='true'] {
-  color: #f8c857;
+  color: #f83f4b;
 }
 #viewport {
   position: relative;
@@ -257,7 +260,7 @@ button {
   gap: 7px;
   font: 500 0.673rem/1.2 var(--mono);
   letter-spacing: 0.13em;
-  color: #f6c552;
+  color: #f63946;
 }
 .eyebrow .icon {
   width: 14px;
@@ -303,8 +306,8 @@ button {
   align-items: center;
   gap: 7px;
   background: #343a2f;
-  border: 1px solid #787046;
-  color: #ffe298;
+  border: 1px solid #783f42;
+  color: #ff8990;
   font-weight: 600;
   font-size: 0.84rem;
   padding: 6px 10px;
@@ -335,7 +338,7 @@ button {
   font-weight: 600;
 }
 .excavator-modes button[aria-pressed='true'] {
-  border-color: #74613a;
+  border-color: #743136;
   background: #39392e;
   color: var(--gold);
 }
@@ -612,9 +615,9 @@ kbd {
 }
 .keycap.held,
 .keycap:active {
-  background: #615537;
-  border-color: #b9984c;
-  color: #ffdc8a;
+  background: #613134;
+  border-color: #b93c44;
+  color: #ff7881;
 }
 .control-label {
   font-size: 0.82rem;
@@ -630,11 +633,11 @@ kbd {
   gap: 11px;
   min-width: 170px;
   height: 45px;
-  border: 1px solid #ffc954;
-  border-bottom: 2px solid #bc861b;
+  border: 1px solid #ff3a47;
+  border-bottom: 2px solid #bc030f;
   border-radius: 5px;
   background: var(--gold);
-  color: #22251b;
+  color: #ffffff;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -645,7 +648,7 @@ kbd {
 }
 .action kbd {
   font-size: 0.61rem;
-  border: 1px solid #54421d6b;
+  border: 1px solid #5415196b;
   padding: 4px;
   margin-left: 5px;
 }
@@ -665,18 +668,18 @@ kbd {
     background: #424638;
   }
   .keycap:hover {
-    background: #615537;
-    border-color: #b9984c;
-    color: #ffdc8a;
+    background: #613134;
+    border-color: #b93c44;
+    color: #ff7881;
   }
   .action:hover {
-    background: #ffcd5c;
+    background: #ff4450;
   }
 }
 .action:active,
 .action.active {
   transform: translateY(1px);
-  background: #e0ac3b;
+  background: #e0222f;
 }
 .action:disabled {
   opacity: 0.76;
@@ -730,7 +733,7 @@ dialog dl > div {
 }
 dialog dd {
   font: 500 0.735rem/1.3 var(--mono);
-  color: #e6c269;
+  color: #e65660;
 }
 #autosave-setting {
   display: flex;
@@ -772,7 +775,7 @@ dialog dd {
 }
 #dialog-actions .primary {
   background: var(--gold);
-  border-color: #eab444;
+  border-color: #ea2b38;
   color: #22251c;
 }
 [hidden] {
@@ -859,8 +862,9 @@ dialog dd {
     gap: 6px;
   }
   .brand img {
-    width: 26px;
+    width: auto;
     height: 26px;
+    padding: 3px 5px;
   }
   .brand h1 {
     font-size: 1.23rem;

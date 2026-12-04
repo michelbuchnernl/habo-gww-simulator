@@ -45,94 +45,94 @@ const touchInput = matchMedia('(pointer: coarse)').matches;
 const controls = {
   excavator: [
     [
-      'Swing',
+      'Draaien',
       [
-        ['A', 'KeyA', 'Swing left'],
-        ['D', 'KeyD', 'Swing right'],
+        ['A', 'KeyA', 'Draai links'],
+        ['D', 'KeyD', 'Draai rechts'],
       ],
     ],
     [
-      'Boom',
+      'Giek',
       [
-        ['W', 'KeyW', 'Raise boom'],
-        ['S', 'KeyS', 'Lower boom'],
+        ['W', 'KeyW', 'Giek omhoog'],
+        ['S', 'KeyS', 'Giek omlaag'],
       ],
     ],
     [
-      'Reach',
+      'Bereik',
       [
-        ['↑', 'ArrowUp', 'Extend stick'],
-        ['↓', 'ArrowDown', 'Retract stick'],
+        ['↑', 'ArrowUp', 'Steel uitschuiven'],
+        ['↓', 'ArrowDown', 'Steel intrekken'],
       ],
     ],
     [
-      'Bucket',
+      'Bak',
       [
-        ['Q', 'KeyQ', 'Curl bucket'],
-        ['E', 'KeyE', 'Open bucket'],
+        ['Q', 'KeyQ', 'Bak inkantelen'],
+        ['E', 'KeyE', 'Bak openen'],
       ],
     ],
   ],
   truck: [
     [
-      'Drive / reverse',
+      'Vooruit / achteruit',
       [
-        ['W', 'KeyW', 'Drive forward'],
-        ['S', 'KeyS', 'Reverse'],
+        ['W', 'KeyW', 'Vooruit rijden'],
+        ['S', 'KeyS', 'Achteruit'],
       ],
     ],
     [
-      'Steer',
+      'Sturen',
       [
-        ['A', 'KeyA', 'Steer left'],
-        ['D', 'KeyD', 'Steer right'],
+        ['A', 'KeyA', 'Stuur links'],
+        ['D', 'KeyD', 'Stuur rechts'],
       ],
     ],
-    ['Center view', [['C', 'KeyC', 'Center view']]],
-    ['Switch cab', [['V', 'KeyV', 'Switch vehicle']]],
+    ['Beeld recht', [['C', 'KeyC', 'Beeld recht zetten']]],
+    ['Andere machine', [['V', 'KeyV', 'Wissel van machine']]],
   ],
 };
 controls.forklift = [
   controls.truck[0],
   controls.truck[1],
   [
-    'Fork height',
+    'Vorkhoogte',
     [
-      ['↑', 'ArrowUp', 'Raise forks'],
-      ['↓', 'ArrowDown', 'Lower forks'],
+      ['↑', 'ArrowUp', 'Vorken omhoog'],
+      ['↓', 'ArrowDown', 'Vorken omlaag'],
     ],
   ],
   [
-    'Fork spacing',
+    'Vorkafstand',
     [
-      ['Q', 'KeyQ', 'Move forks closer'],
-      ['E', 'KeyE', 'Spread forks apart'],
+      ['Q', 'KeyQ', 'Vorken dichter bij elkaar'],
+      ['E', 'KeyE', 'Vorken verder uit elkaar'],
     ],
   ],
 ];
 controls.crane = [
-  ['Slew jib', [['A', 'KeyA', 'Slew left'], ['D', 'KeyD', 'Slew right']]],
-  ['Trolley', [['W', 'KeyW', 'Move trolley out'], ['S', 'KeyS', 'Move trolley in']]],
-  ['Hoist', [['↑', 'ArrowUp', 'Raise hook'], ['↓', 'ArrowDown', 'Lower hook']]],
+  ['Giek draaien', [['A', 'KeyA', 'Draai links'], ['D', 'KeyD', 'Draai rechts']]],
+  ['Loopkat', [['W', 'KeyW', 'Loopkat naar buiten'], ['S', 'KeyS', 'Loopkat naar binnen']]],
+  ['Hijsen', [['↑', 'ArrowUp', 'Haak omhoog'], ['↓', 'ArrowDown', 'Haak omlaag']]],
   controls.truck[2],
 ];
 const trackControls = [
   controls.truck[0],
   [
-    'Turn tracks',
+    'Rupsen draaien',
     [
-      ['A', 'KeyA', 'Pivot tracks left'],
-      ['D', 'KeyD', 'Pivot tracks right'],
+      ['A', 'KeyA', 'Rupsen links draaien'],
+      ['D', 'KeyD', 'Rupsen rechts draaien'],
     ],
   ],
   [
-    'Swing cab',
+    'Cabine draaien',
     [
-      ['Q', 'KeyQ', 'Swing cab left'],
-      ['E', 'KeyE', 'Swing cab right'],
+      ['Q', 'KeyQ', 'Cabine links draaien'],
+      ['E', 'KeyE', 'Cabine rechts draaien'],
     ],
   ],
-  ['Face tracks', [['C', 'KeyC', 'Face the tracks']]],
+  ['Recht op rupsen', [['C', 'KeyC', 'Cabine recht op de rupsen']]],
 ];
 controls.bulldozer = [trackControls[0], trackControls[1], controls.truck[2], controls.truck[3]];
 const vehicleOrder = Object.keys(controls);
@@ -177,7 +177,7 @@ function compass() {
   lastHeading = signature;
   const root = $('bearings'),
     width = $('bearings').clientWidth;
-  const labels = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  const labels = ['N', 'NO', 'O', 'ZO', 'Z', 'ZW', 'W', 'NW'];
   let html = '';
   for (let a = center - 30; a <= center + 30; a += 5) {
     const angle = ((a % 360) + 360) % 360;
@@ -189,7 +189,7 @@ function compass() {
   root.innerHTML = html;
   root.parentElement.setAttribute(
     'aria-label',
-    'Heading ' + (Math.round(heading) % 360) + ' degrees'
+    'Koers ' + (Math.round(heading) % 360) + ' graden'
   );
 }
 function sync() {
@@ -212,11 +212,11 @@ function sync() {
     for (const name of vehicleOrder)
       $('choose-' + name).setAttribute('aria-pressed', String(name === vehicle));
     $('load-label').textContent = {
-      excavator: 'Bucket load', forklift: 'Fork height', truck: 'Bed load', crane: 'Hook height', bulldozer: 'Blade',
+      excavator: 'Baklading', forklift: 'Vorkhoogte', truck: 'Laadbak', crane: 'Haakhoogte', bulldozer: 'Schuifblad',
     }[vehicle];
     document.querySelector('.progress-row').hidden = dozing;
-    $('secondary-label').textContent = craning ? 'Trolley radius' : showDepth ? 'Dig depth' : 'Speed';
-    $('secondary-note').textContent = craning ? 'FROM MAST' : showDepth ? 'BELOW GRADE' : 'GROUND SPEED';
+    $('secondary-label').textContent = craning ? 'Loopkatafstand' : showDepth ? 'Graafdiepte' : 'Snelheid';
+    $('secondary-note').textContent = craning ? 'VANAF MAST' : showDepth ? 'ONDER MAAIVELD' : 'RIJSNELHEID';
     $('load-ticks').hidden = lifting;
     $('fork-spacing').hidden = !lifting;
     setIcon('load-icon', instrument);
@@ -225,17 +225,17 @@ function sync() {
     $('hint').innerHTML =
       svg('mouse') +
       (digging
-        ? `<span>Drag to look <b>·</b> ${touchInput ? 'Tap' : 'Click'} to aim</span>`
-        : '<span>Drag to look around</span>');
+        ? `<span>Sleep om te kijken <b>·</b> ${touchInput ? 'Tik' : 'Klik'} om te richten</span>`
+        : '<span>Sleep om rond te kijken</span>');
   }
   const loaded = excavator.load > 0.001,
     aim = game.aimedTruck;
   const job = game.loaded < 1.999 ? 0 : game.hauled < 1.999 ? 1 : 2;
-  let title = ['First haul', 'Deliver the load', 'Free excavation'][job];
+  let title = ['Eerste vracht', 'Breng de lading weg', 'Vrij graven'][job];
   let description = [
-    'Load 2.0 m³ of earth into the dump truck.',
-    'Tip 2.0 m³ from the truck to make a spoil pile.',
-    'Keep digging and hauling to shape North Yard.',
+    'Laad 2,0 m³ grond in de kiepwagen.',
+    'Kiep 2,0 m³ uit de kiepwagen en maak een gronddepot.',
+    'Blijf graven en rijden om de HABO-werf vorm te geven.',
   ][job];
   let progress = Math.min(
     100,
@@ -243,22 +243,22 @@ function sync() {
   );
   let progressText = progress + '%';
   if (dozing) {
-    title = 'Push a windrow';
-    description = 'Drive forward with the blade down to push soil into a ridge. Raise it to travel.';
+    title = 'Duw een grondwal';
+    description = 'Rijd vooruit met het schuifblad omlaag en duw de grond op een wal. Zet het blad omhoog om te rijden.';
   }
   if (lifting || craning) {
     const count = game.palletsDelivered,
       total = game.freightCount,
       held = game.machines[vehicle].held;
-    title = count === total ? 'Bay stocked' : 'Supply run';
+    title = count === total ? 'Palletvak gevuld' : 'Bevoorrading';
     description =
       count === total
-        ? 'All loaded pallets are in the striped bay.'
+        ? 'Alle volle pallets staan in het gestreepte vak.'
         : held
-          ? `Carry the ${held.home.label.toLowerCase()} to the striped pallet bay.`
+          ? `Breng de ${held.home.label.toLowerCase()} naar het gestreepte palletvak.`
           : craning
-            ? 'Lower the hook over a loaded pallet and attach it.'
-            : 'Move the three loaded pallets into the striped bay.';
+            ? 'Laat de haak zakken boven een volle pallet en haak hem vast.'
+            : 'Zet de drie volle pallets in het gestreepte vak.';
     progress = Math.round((count / total) * 100);
     progressText = `${count} / ${total}`;
   }
@@ -273,7 +273,7 @@ function sync() {
     unit = 'm³';
   } else if (dozing) {
     fraction = bulldozer.bladeLift;
-    load = fraction === 0 ? 'Down' : fraction === 1 ? 'Up' : Math.round(fraction * 100);
+    load = fraction === 0 ? 'Omlaag' : fraction === 1 ? 'Omhoog' : Math.round(fraction * 100);
     unit = typeof load === 'number' ? '%' : '';
   } else {
     const height = craning ? crane.hookHeight : forklift.height;
@@ -291,19 +291,19 @@ function sync() {
     disabled = forklift.target !== null;
     action = disabled
       ? forklift.target < forklift.height
-        ? 'Setting down…'
-        : 'Lifting…'
+        ? 'Neerzetten…'
+        : 'Optillen…'
       : forklift.held
-        ? 'Set down pallet'
-        : 'Pick up pallet';
-  } else if (craning) action = crane.held ? 'Unhook pallet' : 'Hook pallet';
-  else if (dozing) action = bulldozer.bladeRaised ? 'Lower blade' : 'Raise blade';
-  else if (!digging) action = truck.tipping ? 'Lower bed' : 'Tip bed';
+        ? 'Pallet neerzetten'
+        : 'Pallet oppakken';
+  } else if (craning) action = crane.held ? 'Pallet loshaken' : 'Pallet vasthaken';
+  else if (dozing) action = bulldozer.bladeRaised ? 'Blad omlaag' : 'Blad omhoog';
+  else if (!digging) action = truck.tipping ? 'Bak omlaag' : 'Bak kiepen';
   else if (game.anim) {
-    action = { aim: 'Aiming…', scoop: 'Scooping…', dump: 'Emptying…' }[game.anim.name];
+    action = { aim: 'Richten…', scoop: 'Scheppen…', dump: 'Legen…' }[game.anim.name];
     disabled = true;
   } else
-    action = loaded ? (truck.insideBed(p.x, p.z, 0.05) ? 'Load truck' : 'Dump soil') : 'Scoop soil';
+    action = loaded ? (truck.insideBed(p.x, p.z, 0.05) ? 'Wagen laden' : 'Grond storten') : 'Grond scheppen';
   const ticks = Math.round(fraction * 10);
   const spacing = lifting ? Math.round(forklift.spacing * 100) : null;
   const trackHeading = drivingTracks
@@ -331,18 +331,18 @@ function sync() {
     $('task-progress').style.width = progress + '%';
     $('task-percent').textContent = progressText;
     document.querySelector('.progress-track').setAttribute('aria-valuenow', String(progress));
-    $('load-value').innerHTML = load + `<span>${unit}</span>`;
-    $('secondary-value').innerHTML = secondary + `<span>${showDepth || craning ? 'm' : 'km/h'}</span>`;
+    $('load-value').innerHTML = String(load).replace('.', ',') + `<span>${unit}</span>`;
+    $('secondary-value').innerHTML = String(secondary).replace('.', ',') + `<span>${showDepth || craning ? 'm' : 'km/u'}</span>`;
     if (drivingTracks)
-      $('secondary-note').textContent = `TRACKS ${String(trackHeading).padStart(3, '0')}°`;
-    if (lifting) $('fork-spacing').textContent = `SPACING ${spacing} cm`;
+      $('secondary-note').textContent = `RUPSEN ${String(trackHeading).padStart(3, '0')}°`;
+    if (lifting) $('fork-spacing').textContent = `AFSTAND ${spacing} cm`;
     [...$('load-ticks').children].forEach((el, i) => el.classList.toggle('on', i < ticks));
     $('action-label').textContent = action;
     $('action').disabled = disabled;
-    $('action').title = action + ' (Space)';
+    $('action').title = action + ' (spatie)';
     const assist = $('aim-assist');
     assist.hidden = !digging || !!game.anim || (!loaded && !aim);
-    assist.querySelector('span').textContent = loaded ? 'Aim at truck bed' : 'Return to dig area';
+    assist.querySelector('span').textContent = loaded ? 'Richt op de laadbak' : 'Terug naar het graafvak';
   }
   compass();
 }
@@ -353,9 +353,9 @@ function clearHeld() {
   game?.clearInput();
   document.querySelectorAll('.held').forEach((b) => b.classList.remove('held'));
 }
-const guide = `<p>Click the ground or the truck to position the bucket. Drag the view to look around the cab.</p><h3>Excavator</h3><p>Choose Dig or Drive, or press T to switch. In Drive, the tracks keep their heading when you swing the cab. Press C to face forward along them.</p><dl><div><dt>Drive forward / reverse</dt><dd>W / S</dd></div><div><dt>Turn tracks left / right</dt><dd>A / D</dd></div><div><dt>Swing cab while driving</dt><dd>Q / E</dd></div></dl><h3>Dig controls</h3><dl><div><dt>Swing left / right</dt><dd>A / D</dd></div><div><dt>Raise / lower boom</dt><dd>W / S</dd></div><div><dt>Extend / retract stick</dt><dd>↑ / ↓</dd></div><div><dt>Curl / open bucket</dt><dd>Q / E</dd></div><div><dt>Scoop or dump soil</dt><dd>Space</dd></div></dl><h3>Dump truck</h3><dl><div><dt>Drive / reverse</dt><dd>W / S</dd></div><div><dt>Steer left / right</dt><dd>A / D</dd></div><div><dt>Tip / lower bed when stopped</dt><dd>Space</dd></div></dl><h3>Forklift</h3><p>Approach from any of the four sides. Match the fork spacing to the openings and drive straight in with the forks low. The spacing gauge measures between the centers of the forks. Back clear of the pallet to use the full range. Lift it, carry it to the striped bay, then lower it onto the ground.</p><dl><div><dt>Drive / reverse</dt><dd>W / S</dd></div><div><dt>Steer left / right</dt><dd>A / D</dd></div><div><dt>Raise / lower forks</dt><dd>↑ / ↓</dd></div><div><dt>Narrow / spread forks</dt><dd>Q / E</dd></div><div><dt>Pick up / set down when stopped</dt><dd>Space</dd></div></dl><h3>Tower crane</h3><p>The hook starts over the bagged cement. Attach the pallet, lift it clear, then swing it over the striped bay. Lower it to the ground and unhook it to count the delivery.</p><dl><div><dt>Slew left / right</dt><dd>A / D</dd></div><div><dt>Trolley out / in</dt><dd>W / S</dd></div><div><dt>Raise / lower hook</dt><dd>↑ / ↓</dd></div><div><dt>Hook / unhook pallet</dt><dd>Space</dd></div></dl><h3>Bulldozer</h3><p>Start with the blade down and drive into the dirt pile ahead. The blade cuts a path and leaves a ridge of loose soil. Raise the blade or reverse to leave the ridge in place.</p><dl><div><dt>Drive / reverse</dt><dd>W / S</dd></div><div><dt>Pivot tracks left / right</dt><dd>A / D</dd></div><div><dt>Raise / lower blade</dt><dd>Space</dd></div></dl><h3>All vehicles</h3><dl><div><dt>Switch cab</dt><dd>V</dd></div><div><dt>Toggle fullscreen</dt><dd>F</dd></div><div><dt>Center view</dt><dd>C</dd></div><div><dt>Pause</dt><dd>P / Esc</dd></div></dl>`;
+const guide = `<p>Klik op de grond of op de kiepwagen om de bak te richten. Sleep het beeld om rond te kijken vanuit de cabine.</p><h3>Graafmachine</h3><p>Kies Graven of Rijden, of druk op T om te wisselen. Tijdens het rijden houden de rupsen hun richting als je de cabine draait. Druk op C om weer recht over de rupsen te kijken.</p><dl><div><dt>Vooruit / achteruit</dt><dd>W / S</dd></div><div><dt>Rupsen links / rechts draaien</dt><dd>A / D</dd></div><div><dt>Cabine draaien tijdens het rijden</dt><dd>Q / E</dd></div></dl><h3>Graven</h3><dl><div><dt>Draai links / rechts</dt><dd>A / D</dd></div><div><dt>Giek omhoog / omlaag</dt><dd>W / S</dd></div><div><dt>Steel uitschuiven / intrekken</dt><dd>↑ / ↓</dd></div><div><dt>Bak inkantelen / openen</dt><dd>Q / E</dd></div><div><dt>Grond scheppen of storten</dt><dd>Spatie</dd></div></dl><h3>Kiepwagen</h3><dl><div><dt>Vooruit / achteruit</dt><dd>W / S</dd></div><div><dt>Stuur links / rechts</dt><dd>A / D</dd></div><div><dt>Bak kiepen / omlaag (stilstaand)</dt><dd>Spatie</dd></div></dl><h3>Heftruck</h3><p>Rij vanaf een van de vier kanten naar de pallet. Zet de vorken net zo ver uit elkaar als de openingen en rij met lage vorken recht naar binnen. De afstandsmeter meet tussen het midden van de twee vorken. Rij eerst een stukje achteruit van de pallet als je de vorken helemaal wilt verstellen. Til de pallet op, breng hem naar het gestreepte vak en zet hem op de grond.</p><dl><div><dt>Vooruit / achteruit</dt><dd>W / S</dd></div><div><dt>Stuur links / rechts</dt><dd>A / D</dd></div><div><dt>Vorken omhoog / omlaag</dt><dd>↑ / ↓</dd></div><div><dt>Vorken smaller / breder</dt><dd>Q / E</dd></div><div><dt>Oppakken / neerzetten (stilstaand)</dt><dd>Spatie</dd></div></dl><h3>Torenkraan</h3><p>De haak begint boven de zakken cement. Haak de pallet vast, til hem op en draai hem boven het gestreepte vak. Laat hem zakken tot op de grond en haak hem los, dan telt de levering mee.</p><dl><div><dt>Draai links / rechts</dt><dd>A / D</dd></div><div><dt>Loopkat naar buiten / binnen</dt><dd>W / S</dd></div><div><dt>Haak omhoog / omlaag</dt><dd>↑ / ↓</dd></div><div><dt>Pallet vasthaken / loshaken</dt><dd>Spatie</dd></div></dl><h3>Bulldozer</h3><p>Je begint met het schuifblad omlaag. Rij de zandhoop voor je in. Het blad schraapt een pad en duwt de losse grond op een wal. Zet het blad omhoog of rij achteruit om de wal te laten liggen.</p><dl><div><dt>Vooruit / achteruit</dt><dd>W / S</dd></div><div><dt>Rupsen links / rechts draaien</dt><dd>A / D</dd></div><div><dt>Schuifblad omhoog / omlaag</dt><dd>Spatie</dd></div></dl><h3>Alle machines</h3><dl><div><dt>Andere machine</dt><dd>V</dd></div><div><dt>Volledig scherm</dt><dd>F</dd></div><div><dt>Beeld recht zetten</dt><dd>C</dd></div><div><dt>Pauze</dt><dd>P / Esc</dd></div></dl>`;
 function savedTime(time) {
-  return new Date(time).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  return new Date(time).toLocaleString('nl-NL', { dateStyle: 'medium', timeStyle: 'short' });
 }
 async function loadSavedSite(continueLatest = false) {
   const [manual, automatic] = await Promise.all([readSiteSave(), readSiteSave('autosave')]);
@@ -377,8 +377,8 @@ async function loadSavedSite(continueLatest = false) {
     }
     autosaveElapsed = 0;
     lastAutosaveKey = state === automatic ? siteChangeKey(game) : null;
-    const kind = state === automatic ? 'autosave' : 'save';
-    return `Loaded your ${kind} from ${savedTime(state.savedAt)}.`;
+    const kind = state === automatic ? 'automatische opslag' : 'opgeslagen bouwplaats';
+    return `Je ${kind} van ${savedTime(state.savedAt)} is geladen.`;
   }
   if (loadError) throw loadError;
   return null;
@@ -386,8 +386,8 @@ async function loadSavedSite(continueLatest = false) {
 function saveProblem(error, action) {
   if (error instanceof SiteSaveError) return error.message;
   if (error?.name === 'QuotaExceededError')
-    return 'Browser storage is full. Free space and try again.';
-  return `Could not ${action} the site. Check that this browser allows site storage and try again.`;
+    return 'De opslag van de browser is vol. Maak ruimte vrij en probeer het opnieuw.';
+  return `De bouwplaats kon niet worden ${{ save: 'opgeslagen', load: 'geladen', autosave: 'automatisch opgeslagen' }[action] || 'verwerkt'}. Controleer of deze browser opslag toestaat en probeer het opnieuw.`;
 }
 function readAutosavePreference() {
   try {
@@ -399,8 +399,8 @@ function readAutosavePreference() {
 function showAutosaveSetting() {
   $('autosave').checked = autosaveEnabled;
   const detail = autosavedAt === null
-    ? 'Keeps a separate checkpoint while you play.'
-    : 'Last autosave · ' + savedTime(autosavedAt);
+    ? 'Bewaart tijdens het spelen een apart controlepunt.'
+    : 'Laatst automatisch opgeslagen · ' + savedTime(autosavedAt);
   $('autosave-detail').textContent = autosaveError || detail;
   const load = $('load-site');
   if (load && !saveBusy) load.disabled = savedAt === null && autosavedAt === null;
@@ -418,7 +418,7 @@ $('autosave').addEventListener('change', (event) => {
     localStorage.setItem(autosavePreference, String(enabled));
     setAutosaveEnabled(enabled);
   } catch {
-    autosaveError = 'Could not store the autosave setting in this browser.';
+    autosaveError = 'De instelling voor automatisch opslaan kon niet in deze browser worden bewaard.';
     showAutosaveSetting();
   }
 });
@@ -461,7 +461,7 @@ async function useSave(action) {
   const dialogControls = dialog.querySelectorAll('button, input');
   const focused = document.activeElement;
   for (const control of dialogControls) control.disabled = true;
-  $('save-status').textContent = action === 'save' ? 'Saving site…' : 'Loading site…';
+  $('save-status').textContent = action === 'save' ? 'Bouwplaats opslaan…' : 'Bouwplaats laden…';
   let message;
   try {
     await autosaveWrite;
@@ -469,13 +469,13 @@ async function useSave(action) {
       const state = captureSite(game);
       await writeSiteSave(state);
       savedAt = state.savedAt;
-      message = 'Site saved in this browser · ' + savedTime(savedAt);
+      message = 'Bouwplaats opgeslagen in deze browser · ' + savedTime(savedAt);
     } else {
       message = await loadSavedSite();
       if (message) {
         sync();
         game.render();
-      } else message = 'There is no saved site in this browser.';
+      } else message = 'Er is nog geen opgeslagen bouwplaats in deze browser.';
     }
     saveError = '';
   } catch (error) {
@@ -496,25 +496,25 @@ function setPanel(next, message) {
   pointer = null;
   canvas.classList.remove('dragging');
   sound.pause(true);
-  $('dialog-tag').textContent = next === 'guide' ? 'FIELD MANUAL' : 'NORTH YARD';
+  $('dialog-tag').textContent = next === 'guide' ? 'HANDLEIDING' : 'HABO GWW';
   $('dialog-heading').textContent =
     next === 'guide'
-      ? 'Operator guide'
+      ? 'Machinistengids'
       : next === 'reset'
-        ? 'Restart the site?'
-        : 'Simulation paused';
+        ? 'Bouwplaats opnieuw beginnen?'
+        : 'Simulatie gepauzeerd';
   $('dialog-body').innerHTML =
     next === 'guide'
       ? guide
       : next === 'reset'
-        ? '<p>Restarting clears the excavation, all vehicle loads, pallet positions, and site progress.</p>' +
-          (savedAt ? '<p>You can return to your last save from the pause menu.</p>' : '')
+        ? '<p>Opnieuw beginnen wist het graafwerk, alle ladingen, de plekken van de pallets en de voortgang.</p>' +
+          (savedAt ? '<p>Via het pauzemenu kun je terug naar je laatste opgeslagen bouwplaats.</p>' : '')
         : '<p id="save-status" role="status"></p>';
   $('autosave-setting').hidden = next !== 'pause';
   if (next === 'pause') {
     const slot = savedAt === null
-      ? 'Save site creates a manual checkpoint in this browser.'
-      : 'Last manual save · ' + savedTime(savedAt);
+      ? 'Met Bouwplaats opslaan maak je een eigen controlepunt in deze browser.'
+      : 'Laatst zelf opgeslagen · ' + savedTime(savedAt);
     $('save-status').textContent = message || saveError || slot;
   }
   $('dialog-actions').replaceChildren();
@@ -527,22 +527,22 @@ function setPanel(next, message) {
     return b;
   };
   if (next === 'reset') {
-    make('Keep playing', closePanel, true);
-    make('Restart site', () => {
+    make('Verder spelen', closePanel, true);
+    make('Opnieuw beginnen', () => {
       game.reset();
       autosaveElapsed = 0;
       hudSignature = '';
       lastLayout = '';
       closePanel();
       sync();
-      notice('North Yard restarted.');
+      notice('De HABO-werf begint opnieuw.');
     });
   } else {
-    make(next === 'guide' ? 'Back to cab' : 'Resume', closePanel, true);
+    make(next === 'guide' ? 'Terug naar de cabine' : 'Verder', closePanel, true);
     if (next === 'pause') {
-      make('Restart site', () => setPanel('reset'));
-      make('Save site', () => useSave('save'));
-      const load = make('Load site', () => useSave('load'));
+      make('Opnieuw beginnen', () => setPanel('reset'));
+      make('Bouwplaats opslaan', () => useSave('save'));
+      const load = make('Bouwplaats laden', () => useSave('load'));
       load.id = 'load-site';
       showAutosaveSetting();
     }
@@ -563,11 +563,11 @@ async function toggleSound() {
     const on = await sound.toggle();
     setIcon('sound', on ? 'sound' : 'mute');
     $('sound').setAttribute('aria-pressed', String(on));
-    const label = on ? 'Mute sound' : 'Enable sound';
+    const label = on ? 'Geluid uit' : 'Geluid aan';
     $('sound').title = label + ' (M)';
     $('sound').setAttribute('aria-label', label);
   } catch {
-    notice('Audio is unavailable in this browser.');
+    notice('Geluid werkt niet in deze browser.');
   }
 }
 let expandedInWindow = false,
@@ -578,10 +578,10 @@ function syncFullscreen() {
   document.documentElement.classList.toggle('immersive', active);
   const button = $('fullscreen');
   const label = expandedInWindow
-    ? 'Exit expanded view'
+    ? 'Vergroot beeld sluiten'
     : active
-      ? 'Exit fullscreen'
-      : 'Enter fullscreen';
+      ? 'Volledig scherm sluiten'
+      : 'Volledig scherm';
   button.setAttribute('aria-pressed', String(active));
   button.setAttribute('aria-label', label);
   button.title = label + ' (F)';
@@ -607,10 +607,10 @@ async function toggleFullscreen() {
           expandedInWindow = true;
         }
       } else expandedInWindow = true;
-      if (expandedInWindow) notice('Game expanded to fill this window.');
+      if (expandedInWindow) notice('Het spel vult nu het hele venster.');
     }
   } catch {
-    if (nativeFullscreen()) notice('Use your browser’s fullscreen control to exit.');
+    if (nativeFullscreen()) notice('Gebruik de knop voor volledig scherm van je browser om terug te gaan.');
   } finally {
     changingScreen = false;
     syncFullscreen();
@@ -685,7 +685,7 @@ function press(code, source = code) {
     (code === 'KeyW' || code === 'KeyS') &&
     (game.truck.tipping || game.truck.tip > 0.02)
   )
-    notice('Lower the bed to drive.');
+    notice('Zet de laadbak omlaag om te rijden.');
   heldInputs.set(source, { code, startedAt: performance.now() });
   game.keys.add(code);
   document.querySelector(`[data-key="${code}"]`)?.classList.add('held');
@@ -854,5 +854,5 @@ try {
 } catch (error) {
   console.error(error);
   $('loading').innerHTML =
-    '<span>North Yard needs WebGL 2. Enable hardware acceleration and reload to enter the cab.</span>';
+    '<span>De HABO-werf heeft WebGL 2 nodig. Zet hardwareversnelling aan en laad de pagina opnieuw.</span>';
 }

@@ -40,8 +40,8 @@ const liftHandling = {
   steerResponse: 6.5,
 };
 const loadedHandling = { ...liftHandling, forward: 2.8, reverse: 2.0 };
-const paint = material('#d68928', 0.48, 0.31),
-  bright = material('#eda641', 0.52, 0.24),
+const paint = material('#13848e', 0.48, 0.31),
+  bright = material('#2a9ba5', 0.52, 0.24),
   frame = material('#3b4542', 0.55, 0.51),
   polished = material('#8d9890', 0.31, 0.69);
 function tire(root, x, z, profile) {
@@ -94,7 +94,7 @@ function chassis(root) {
   rounded(g, 0, 0.72, 0.75, 1.36, 0.56, 1.12, 0.14, paint);
   rounded(g, 0, 0.95, 0.69, 1.25, 0.14, 0.99, 0.045, bright);
   rounded(g, 0, 0.71, 1.31, 1.11, 0.14, 0.07, 0.018, frame);
-  placard(g, 0, 0.86, 1.312, 0.69, 0.14, wording('NORTH YARD', { fg: '#302b20' }));
+  placard(g, 0, 0.86, 1.312, 0.69, 0.14, wording('HABO GWW', { fg: '#ffffff' }));
   for (const s of [-1, 1]) {
     rounded(g, s * 0.63, 0.6, -0.65, 0.26, 0.24, 0.77, 0.058, paint);
     box(g, s * 0.65, 0.35, -0.01, 0.18, 0.075, 0.44, mats.pin);
@@ -107,7 +107,7 @@ function chassis(root) {
       0.37,
       0.31,
       0.11,
-      wording('FL 25', { fg: '#262b24' }),
+      wording('HABO 25', { fg: '#ffffff' }),
       (s * Math.PI) / 2
     );
     bar(g, [s * 0.6, 0.72, -0.68], [s * 0.61, 2.28, -0.51], 0.066, 0.074, frame);
@@ -131,7 +131,7 @@ function chassis(root) {
     -0.428,
     0.19,
     0.06,
-    wording('NY · FL25', { fg: '#bbd4a5', bg: '#2d3934' })
+    wording('HABO · H25', { fg: '#92b5b8', bg: '#2d3934' })
   );
   beam(g, [-0.23, 0.83, -0.49], [-0.23, 1.19, -0.22], 0.043, frame);
   for (let i = 0; i < 3; i++) {
@@ -334,7 +334,7 @@ export class Forklift {
     this.carriage.attach(load.root);
     this.held = load;
     this.effect('hydraulic');
-    this.notice(load.home.label + ' on the forks.');
+    this.notice(load.home.label + ' op de vorken.');
   }
   release(y) {
     const load = this.held;
@@ -342,12 +342,12 @@ export class Forklift {
     load.root.position.y = y;
     this.held = null;
     this.effect('drop');
-    this.notice(load.home.label + ' set down.');
+    this.notice(load.home.label + ' neergezet.');
   }
   action() {
     if (this.target !== null) return;
     if (Math.abs(this.speed) > 0.55) {
-      this.notice('Stop the forklift to handle a pallet.');
+      this.notice('Zet de heftruck stil om een pallet te pakken.');
       return;
     }
     if (this.held) {
@@ -358,8 +358,8 @@ export class Forklift {
     if (!load) {
       this.notice(
         this.height > 0.2
-          ? 'Lower the forks before entering the pallet.'
-          : 'Line up with both pallet openings. Use Q / E to adjust the fork spacing.'
+          ? 'Zet de vorken omlaag voordat je de pallet in rijdt.'
+          : 'Rij recht voor beide openingen van de pallet. Met Q / E stel je de vorkafstand in.'
       );
       return;
     }

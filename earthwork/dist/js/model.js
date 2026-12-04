@@ -17,10 +17,22 @@ export function group(parent, x = 0, y = 0, z = 0) {
 }
 export const material = (color, roughness = 0.73, metalness = 0.05, extra = {}) =>
   new T.MeshStandardMaterial({ color, roughness, metalness, ...extra });
+// HABO GWW-huisstijl. Rood, donker petrol en grijsblauw komen exact uit het logo;
+// het lichtere petrol van het materieel is (aanname) afgeleid van de foto's van het wagenpark.
+export const habo = {
+  petrol: '#13848e',
+  petrolLight: '#2a9ba5',
+  petrolDark: '#004e59',
+  grijs: '#92b5b8',
+  rood: '#f7323f',
+  wit: '#eef1f0',
+  antraciet: '#3a4044',
+};
 export const mats = {
-  yellow: material('#e9a516', 0.52, 0.24),
-  edge: material('#efb635', 0.56, 0.26),
-  ochre: material('#a36a13', 0.67, 0.32),
+  // De sleutelnamen blijven gelijk aan het origineel zodat alle modellen ze blijven vinden.
+  yellow: material(habo.petrol, 0.5, 0.26),
+  edge: material(habo.petrolLight, 0.54, 0.26),
+  ochre: material(habo.petrolDark, 0.65, 0.32),
   black: material('#252a27', 0.63, 0.38),
   rubber: material('#222725', 0.91),
   metal: material('#707a75', 0.49, 0.72),
@@ -30,9 +42,9 @@ export const mats = {
   steel: material('#534e42', 0.7, 0.63),
   worn: material('#958a75', 0.53, 0.67),
   soil: material('#60472d', 1),
-  white: material('#dfddd0', 0.69, 0.25),
+  white: material('#e9ecea', 0.6, 0.22),
   glass: material('#739da5', 0.12, 0.53),
-  red: material('#ab4a27', 0.56, 0.35),
+  red: material('#d8303a', 0.56, 0.3),
 };
 export function mesh(parent, geo, mat, x = 0, y = 0, z = 0) {
   const m = new T.Mesh(geo, mat);

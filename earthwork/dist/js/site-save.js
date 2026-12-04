@@ -132,11 +132,11 @@ function validMotion(motion) {
 }
 
 function check(condition) {
-  if (!condition) throw new SiteSaveError('The saved site data is incomplete or damaged.');
+  if (!condition) throw new SiteSaveError('De opgeslagen bouwplaats is onvolledig of beschadigd.');
 }
 
 function validateSite(game, state) {
-  if (![1, 2, version].includes(state?.version)) throw new SiteSaveError('This save uses an unknown format.');
+  if (![1, 2, version].includes(state?.version)) throw new SiteSaveError('Deze opgeslagen bouwplaats heeft een onbekend formaat.');
   const { excavator, truck, forklift, crane, bulldozer, terrain } = state;
   check(Number.isSafeInteger(state.savedAt) && state.savedAt > 0);
   check(numericFields(state, siteNumbers) && list(state.view, 2) && list(state.digSpot, 3));
@@ -267,7 +267,7 @@ function openDatabase() {
     request.onupgradeneeded = () => request.result.createObjectStore('sites');
     request.onblocked = () => {
       blocked = true;
-      reject(new SiteSaveError('Close other Earthwork tabs and try again.'));
+      reject(new SiteSaveError('Sluit andere tabbladen met dit spel en probeer het opnieuw.'));
     };
     request.onerror = () => reject(request.error);
     request.onsuccess = () => {

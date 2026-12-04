@@ -34,9 +34,11 @@ import {
 
 export const TRUCK_CAPACITY = 5;
 const truckTire = tireProfile(0.594, 0.397, 27, 0.38);
-const vermilion = material('#b85230', 0.64, 0.26),
-  lip = material('#cd7045', 0.64, 0.3),
-  cream = material('#e4dfca', 0.52, 0.28),
+// HABO GWW-kipper: witte cabine, petrol bak en bumper, rode bies langs de bovenrand.
+const vermilion = material('#13848e', 0.6, 0.26),
+  lip = material('#0f7780', 0.62, 0.3),
+  redLip = material('#e02f3b', 0.55, 0.28),
+  cream = material('#eef1f0', 0.5, 0.24),
   grill = material('#383d37', 0.67, 0.48),
   tyre = material('#272b28', 0.95),
   windowMat = material('#709092', 0.16, 0.5, { transparent: true, opacity: 0.82 });
@@ -44,20 +46,20 @@ const bedPanel = material('#ffffff', 0.65, 0.28, {
   map: makeCanvasTexture(768, 256, (c, w, h) => {
     const random = seeded(471);
     const tone = c.createLinearGradient(0, 0, 0, h);
-    tone.addColorStop(0, '#be6641');
-    tone.addColorStop(0.25, '#b65533');
-    tone.addColorStop(0.83, '#ac502e');
-    tone.addColorStop(1, '#844a30');
+    tone.addColorStop(0, '#2196a0');
+    tone.addColorStop(0.25, '#168891');
+    tone.addColorStop(0.83, '#127e87');
+    tone.addColorStop(1, '#0c5f67');
     c.fillStyle = tone;
     c.fillRect(0, 0, w, h);
     for (let i = 0; i < 4200; i++) {
-      c.fillStyle = random() > 0.46 ? 'rgba(250,210,147,.09)' : 'rgba(81,54,29,.12)';
+      c.fillStyle = random() > 0.46 ? 'rgba(200,240,243,.09)' : 'rgba(10,45,50,.12)';
       c.fillRect(random() * w, random() * h, random() * 4 + 0.4, random() * 2 + 1);
     }
     for (let i = 0; i < 90; i++) {
       const x = random() * w,
         y = random() * h;
-      c.fillStyle = 'rgba(69,47,30,.09)';
+      c.fillStyle = 'rgba(10,40,45,.09)';
       c.fillRect(x, y, random() * 2.2 + 0.4, 8 + random() * 34);
     }
     for (let i = 0; i < 140; i++) {
@@ -162,8 +164,8 @@ function dashboard(cab) {
     }
     c.fillStyle = '#a7b0a0';
     c.font = '18px monospace';
-    c.fillText('km/h', 93, 140);
-    c.fillText('RPM', 375, 140);
+    c.fillText('km/u', 93, 140);
+    c.fillText('t/min', 375, 140);
   });
   placard(dash, -0.57, 1.99, -2.852, 0.67, 0.2, gauges);
   beam(dash, [-0.54, 1.68, -3], [-0.54, 1.94, -2.64], 0.054, mats.dark);
@@ -191,7 +193,7 @@ function bodyModel(root) {
   rounded(g, 0, 1.66, -2.42, 2.32, 0.38, 1.82, 0.073, cream);
   box(g, 0, 1.51, -3.345, 1.48, 0.51, 0.055, grill);
   for (let k = 0; k < 5; k++) box(g, 0, 1.34 + k * 0.079, -3.383, 1.39, 0.024, 0.035, mats.metal);
-  rounded(g, 0, 1.01, -3.39, 2.35, 0.26, 0.18, 0.044, mats.dark);
+  rounded(g, 0, 1.01, -3.39, 2.35, 0.26, 0.18, 0.044, vermilion);
   for (const s of [-1, 1]) {
     box(g, s * 0.94, 1.33, -3.376, 0.31, 0.18, 0.047, mats.white);
     box(g, s * 1.09, 1.35, -3.401, 0.067, 0.13, 0.025, lip);
@@ -243,10 +245,10 @@ function bodyModel(root) {
     -3.492,
     0.48,
     0.116,
-    wording('N Y  214', { fg: '#24271e', bg: '#e1dcc5' }),
+    wording('HABO 214', { fg: '#1d2326', bg: '#f2c400' }),
     Math.PI
   );
-  const plaque = wording('NORTH YARD', { fg: '#333c37', sub: 'CIVIL WORKS' });
+  const plaque = wording('HABO GWW', { fg: '#004e59', sub: 'GROND-, WEG- EN WATERBOUW' });
   for (const s of [-1, 1])
     placard(g, s * 1.155, 1.41, -2.42, 0.7, 0.215, plaque, (s * Math.PI) / 2);
   for (const xx of [-0.62, 0.36])
@@ -270,7 +272,7 @@ function bedModel(bed) {
   for (const s of [-1, 1]) {
     box(p, s * (bedWidth / 2 - 0.055), 0.56, mid, 0.11, 1.12, bedLength, bedPanel);
     box(p, (s * bedWidth) / 2, 0.12, mid, 0.13, 0.105, bedLength + 0.05, lip);
-    box(p, (s * bedWidth) / 2, 1.115, mid, 0.13, 0.12, bedLength + 0.08, lip);
+    box(p, (s * bedWidth) / 2, 1.115, mid, 0.13, 0.12, bedLength + 0.08, redLip);
     for (let k = 0; k < 6; k++) {
       const z = -0.15 - k * 0.805;
       const rib = bar(
@@ -292,10 +294,10 @@ function bedModel(bed) {
         0.012,
         0.046,
         0.17,
-        k % 2 ? mats.white : vermilion
+        k % 2 ? mats.white : redLip
       );
     }
-    const sticker = wording('NY  /  214', { fg: '#ead7ad' });
+    const sticker = wording('HABO GWW', { fg: '#ffffff' });
     placard(p, s * (bedWidth / 2 + 0.067), 0.65, -2.0, 0.56, 0.16, sticker, (s * Math.PI) / 2);
   }
   box(p, 0, 0.75, -bedLength + 0.05, bedWidth, 1.55, 0.1, vermilion);

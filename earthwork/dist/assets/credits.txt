@@ -5,3 +5,6 @@ Brown Mud Dry — https://polyhaven.com/a/brown_mud_dry
 
 Three.js is distributed under the MIT license included in vendor/three-LICENSE.txt.
 Barlow, Barlow Condensed, and IBM Plex Mono use the licenses included in assets/fonts/.
+
+HABO GWW-aanpassingen: het logo (assets/habo-gww-logo.png) en het bouwkeetmodel (assets/bouwkeet.glb, omgezet uit een FBX) zijn aangeleverd door HABO GWW en vallen niet onder de Apache-licentie van de code.
+GLTFLoader.js komt uit three.js r176 (MIT), zie vendor/three-LICENSE.txt.

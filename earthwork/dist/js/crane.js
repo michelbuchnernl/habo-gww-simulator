@@ -27,7 +27,7 @@ export const MIN_RADIUS = 3.2,
 const ROPE_TOP = MAST_HEIGHT - 0.25,
   BLOCK_TOP = 0.64,
   SLING_RISE = 0.72;
-const steel = material('#d2a043', 0.63, 0.38),
+const steel = material('#13848e', 0.6, 0.38),
   wire = material('#424943', 0.64, 0.62),
   concrete = material('#aaa899', 0.91);
 
@@ -87,7 +87,7 @@ function cab(upper) {
   rounded(frame, 0, 0.58, 0.36, 0.61, 0.18, 0.59, 0.06, mats.rubber);
   rounded(frame, 0, 0.92, 0.66, 0.61, 0.69, 0.1, 0.045, mats.rubber);
   box(frame, 0.64, 0.79, -0.69, 0.31, 0.18, 0.06, mats.dark);
-  placard(frame, 0.64, 0.79, -0.655, 0.27, 0.12, wording('TC 39', { fg: '#f3c658' }));
+  placard(frame, 0.64, 0.79, -0.655, 0.27, 0.12, wording('HABO 39', { fg: '#ffffff' }));
   batch(frame);
   const glass = group(cabin);
   const front = box(glass, 0, 1.04, -0.9, 1.46, 1.76, 0.018, mats.glass);
@@ -208,14 +208,14 @@ export class TowerCrane {
     if (this.held) {
       const load = this.held;
       const { height, open } = this.surface(cargoFootprint(load), load);
-      if (!open) return 'Move the pallet over clear ground inside the yard.';
+      if (!open) return 'Beweeg de pallet boven vrije grond op de werf.';
       if (this.hookHeight - load.height - SLING_RISE > height + 0.16)
-        return 'Lower the pallet to the ground before unhooking.';
+        return 'Laat de pallet eerst tot op de grond zakken voordat je loshaakt.';
       this.scene.attach(load.root);
       load.root.position.y = height;
       this.held = null;
       this.pose();
-      return load.home.label + ' set down.';
+      return load.home.label + ' neergezet.';
     }
     const hook = this.hook.getWorldPosition(v());
     const load = this.cargo.find(({ root, height }) => {
@@ -230,13 +230,13 @@ export class TowerCrane {
         gap <= SLING_RISE + 0.45
       );
     });
-    if (!load) return 'Center the hook over a pallet and lower it to attach.';
+    if (!load) return 'Zet de haak midden boven een pallet en laat hem zakken om vast te haken.';
     this.aim(load.root.position.x, load.root.position.z);
     this.hookHeight = load.root.position.y + load.height + SLING_RISE;
     this.pose();
     this.hook.attach(load.root);
     this.held = load;
     this.pose();
-    return load.home.label + ' hooked · Raise the hoist to lift.';
+    return load.home.label + ' vastgehaakt · Hijs omhoog om op te tillen.';
   }
 }

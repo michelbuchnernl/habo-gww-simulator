@@ -1,0 +1,18 @@
+HABO GWW Bouwplaats-simulator
+
+Dit project is een aangepaste versie van Earthwork van Greg Whitaker:
+https://github.com/gregwhitaker/earthwork
+Earthwork valt onder de Apache License 2.0 (zie LICENSE).
+
+Wijzigingen door HABO GWW (2026):
+- Al het materieel en de interface in de HABO GWW-huisstijlkleuren.
+- Alle teksten in het spel vertaald naar het Nederlands.
+- Bouwkeet van HABO GWW toegevoegd aan de bouwplaats.
+
+Gewijzigde bestanden: README.md, earthwork/dist/index.html, earthwork/dist/style.css
+en earthwork/dist/js/ (model, excavator, truck, forklift, bulldozer, crane, cargo,
+yard, simulation, main, site-save). Nieuw: earthwork/dist/js/bouwkeet.js,
+earthwork/dist/vendor/GLTFLoader.js (three.js, MIT), earthwork/dist/assets/bouwkeet.glb
+en earthwork/dist/assets/habo-gww-logo.png.
+De oorspronkelijke licentie- en bronvermeldingen in earthwork/dist/assets/credits.txt
+en vendor/ blijven gelden.
